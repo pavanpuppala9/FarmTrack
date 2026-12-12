@@ -31,7 +31,7 @@
       "No transactions yet.":"ఇంకా లావాదేవీలు లేవు.","No transactions found.":"లావాదేవీలు కనబడలేదు.","Edit":"మార్చండి","Delete":"తొలగించండి",
       "No farmers yet. Add your first farmer.":"ఇంకా రైతులు లేరు. మొదటి రైతును చేర్చండి.","No land parcels yet. Add your first field.":"ఇంకా భూమి వివరాలు లేవు. మొదటి పొలాన్ని చేర్చండి.",
       "Field boundary drawn":"పొలం సరిహద్దు గీయబడింది","Draw a polygon to calculate area":"విస్తీర్ణం లెక్కించడానికి బహుభుజిని గీయండి",
-      "Boundary cleared":"సరిహద్దు తొలగించబడింది","Field area calculated":"పొలం విస్తీర్ణం లెక్కించబడింది","Total cultivated area":"మొత్తం సాగు భూమి","Boundary saved":"సరిహద్దు సేవ్ అయింది","FARM FINANCE, MADE SIMPLE":"వ్యవసాయ ఆర్థిక నిర్వహణ సులభంగా","Welcome back":"స్వాగతం","Sign in to manage your farm finances.":"వ్యవసాయ ఆర్థిక వివరాలను నిర్వహించడానికి సైన్ ఇన్ చేయండి.","Email address":"ఇమెయిల్ చిరునామా","Password":"పాస్‌వర్డ్","Sign in":"సైన్ ఇన్","New to FarmTrack?":"FarmTrack కు కొత్తవారా?","Create an account":"ఖాతా సృష్టించండి","Your data is private to your account and stored in your Supabase cloud database.":"మీ డేటా మీ ఖాతాలో భద్రంగా Supabase క్లౌడ్‌లో నిల్వ ఉంటుంది.","YOUR FARM AT A GLANCE":"మీ వ్యవసాయ స్థితి","FINANCIAL SUMMARY":"ఆర్థిక సారాంశం","CROP BREAKDOWN":"పంటల వివరాలు","LATEST ACTIVITY":"ఇటీవలి కార్యకలాపాలు","Date":"తేదీ","Farmer":"రైతు","Crop":"పంట","Category":"వర్గం","Type":"రకం","Amount":"మొత్తం","Actions":"చర్యలు","FINANCIAL ENTRY":"ఆర్థిక నమోదు","FARMER PROFILE":"రైతు వివరాలు","LAND REGISTER":"భూమి రిజిస్టర్","Transaction type":"లావాదేవీ రకం","Amount (₹)":"మొత్తం (₹)","Notes":"గమనికలు","Farmer name":"రైతు పేరు","Phone number":"ఫోన్ నంబర్","Village / location":"గ్రామం / స్థానం","Save farmer":"రైతు వివరాలను సేవ్ చేయండి","Cancel":"రద్దు","Save transaction":"లావాదేవీని సేవ్ చేయండి","Income":"ఆదాయం","Expense":"ఖర్చు","Investment":"పెట్టుబడి","Crop sales":"పంట అమ్మకాలు","Seeds":"విత్తనాలు","Fertilizers":"ఎరువులు","Pesticides":"పురుగుమందులు","Labour":"కూలీ","Machinery":"యంత్రాలు","Irrigation":"నీటిపారుదల","Transport":"రవాణా","Land preparation":"భూమి సిద్ధం","Other":"ఇతర","Land name / location":"భూమి పేరు / స్థానం","Mark the field boundary":"పొలం సరిహద్దును గుర్తించండి","Zoom and move the map, then choose the polygon tool and click each corner of the field.":"మ్యాప్‌ను జూమ్ చేసి కదిలించండి. బహుభుజి సాధనాన్ని ఎంచుకుని పొలం ప్రతి మూలపై క్లిక్ చేయండి.","Clear boundary":"సరిహద్దును తొలగించండి","No boundary drawn yet":"ఇంకా సరిహద్దు గీయలేదు","Area":"విస్తీర్ణం","Unit":"కొలమానం","Crop grown":"సాగు పంట","Save land":"భూమి వివరాలను సేవ్ చేయండి"
+      "Boundary cleared":"సరిహద్దు తొలగించబడింది","Field area calculated":"పొలం విస్తీర్ణం లెక్కించబడింది","Total cultivated area":"మొత్తం సాగు భూమి","Boundary saved":"సరిహద్దు సేవ్ అయింది","FARM FINANCE, MADE SIMPLE":"వ్యవసాయ ఆర్థిక నిర్వహణ సులభంగా","Welcome back":"స్వాగతం","Sign in to manage your farm finances.":"వ్యవసాయ ఆర్థిక వివరాలను నిర్వహించడానికి సైన్ ఇన్ చేయండి.","Email address":"ఇమెయిల్ చిరునామా","Password":"పాస్‌వర్డ్","Sign in":"సైన్ ఇన్","New to FarmTrack?":"FarmTrack కు కొత్తవారా?","Create an account":"ఖాతా సృష్టించండి","Your data is private to your account and stored in your Supabase cloud database.":"మీ డేటా మీ ఖాతాలో భద్రంగా Supabase క్లౌడ్‌లో నిల్వ ఉంటుంది.","YOUR FARM AT A GLANCE":"మీ వ్యవసాయ స్థితి","FINANCIAL SUMMARY":"ఆర్థిక సారాంశం","CROP BREAKDOWN":"పంటల వివరాలు","LATEST ACTIVITY":"ఇటీవలి కార్యకలాపాలు","Date":"తేదీ","Farmer":"రైతు","Crop":"పంట","Category":"వర్గం","Type":"రకం","Amount":"మొత్తం","Actions":"చర్యలు","FINANCIAL ENTRY":"ఆర్థిక నమోదు","FARMER PROFILE":"రైతు వివరాలు","LAND REGISTER":"భూమి రిజిస్టర్","Transaction type":"లావాదేవీ రకం","Amount (₹)":"మొత్తం (₹)","Notes":"గమనికలు","Land name / location":"భూమి పేరు / స్థానం","Mark the field boundary":"పొలం సరిహద్దును గుర్తించండి","Zoom and move the map, then choose the polygon tool and click each corner of the field.":"మ్యాప్‌ను జూమ్ చేసి కదిలించండి. బహుభుజి సాధనాన్ని ఎంచుకుని పొలం ప్రతి మూలపై క్లిక్ చేయండి.","Clear boundary":"సరిహద్దును తొలగించండి","No boundary drawn yet":"ఇంకా సరిహద్దు గీయలేదు","Area":"విస్తీర్ణం","Unit":"కొలమానం","Crop grown":"సాగు పంట","Save land":"భూమి వివరాలను సేవ్ చేయండి"
     }
   };
   let currentLanguage = localStorage.getItem("farmtrack-language") || "en";
@@ -147,7 +147,11 @@
     if(!window.L){$("boundaryStatus").textContent="Map library could not load. Check your internet connection.";return;}
     if(!fieldMap){
       fieldMap=L.map("fieldMap").setView([16.5,80.6],13);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'}).addTo(fieldMap);
+      const streetLayer=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'});
+      const satelliteLayer=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Tiles &copy; Esri'});
+      const terrainLayer=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap'});
+      streetLayer.addTo(fieldMap);
+      L.control.layers({"Street":streetLayer,"Satellite":satelliteLayer,"Terrain":terrainLayer},null,{collapsed:false}).addTo(fieldMap);
       drawnItems=new L.FeatureGroup();fieldMap.addLayer(drawnItems);
       fieldMap.addControl(new L.Control.Draw({draw:{polyline:false,rectangle:false,circle:false,circlemarker:false,marker:false,polygon:{allowIntersection:false,showArea:true}},edit:{featureGroup:drawnItems,remove:true}}));
       fieldMap.on(L.Draw.Event.CREATED,e=>{drawnItems.clearLayers();drawnItems.addLayer(e.layer);updateBoundary(pointsFromLayer(e.layer));});
@@ -158,12 +162,23 @@
     if(currentBoundary.length>=3){const layer=L.polygon(currentBoundary);drawnItems.addLayer(layer);fieldMap.fitBounds(layer.getBounds(),{padding:[20,20]});}
     setTimeout(()=>fieldMap.invalidateSize(),180);
   }
+  const mapBox=document.querySelector(".map-instructions");
+  $("mapFullscreenBtn").addEventListener("click",async()=>{
+    try{
+      if(!document.fullscreenElement){await mapBox.requestFullscreen();$("mapFullscreenBtn").textContent="✕ Exit full screen";}
+      else{await document.exitFullscreen();$("mapFullscreenBtn").textContent="⛶ Full screen map";}
+    }catch(_){mapBox.classList.toggle("map-expanded");}
+    setTimeout(()=>fieldMap?.invalidateSize(),250);
+  });
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){$("mapFullscreenBtn").textContent="⛶ Full screen map";}setTimeout(()=>fieldMap?.invalidateSize(),250);});
   $("clearBoundaryBtn").addEventListener("click",()=>{if(drawnItems)drawnItems.clearLayers();updateBoundary([]);toast(tr("Boundary cleared"));});
   $("landUnit").addEventListener("change",()=>{if(currentBoundary.length>=3)updateBoundary(currentBoundary);});
   function openLand(l=null){
     $("landModalTitle").textContent=l?"Edit land":"Add land";$("landId").value=l?.id||"";
     $("landFarmer").value=l?.farmer_id||farmers[0]?.id||"";$("landName").value=l?.name||"";
-    $("landArea").value=l?.area??"";$("landUnit").value=l?.unit||"acres";$("landCrop").value=l?.crop||"";
+    $("landArea").value=l?.area??"";$("landUnit").value=l?.unit||"acres";
+    const savedCrops=String(l?.crop||"").split(",").map(x=>x.trim()).filter(Boolean);
+    document.querySelectorAll('input[name="landCropOption"]').forEach(box=>{box.checked=savedCrops.includes(box.value);});
     try{currentBoundary=Array.isArray(l?.boundary)?l.boundary:JSON.parse(l?.boundary||"[]");}catch(_){currentBoundary=[];}
     $("landBoundary").value=JSON.stringify(currentBoundary);updateBoundary(currentBoundary);
     openDialog("landDialog");setTimeout(initFieldMap,180);
@@ -171,7 +186,9 @@
   $("landForm").addEventListener("submit",async e=>{
     e.preventDefault();const id=$("landId").value;const boundary=currentBoundary.length>=3?currentBoundary:null;
     const areaSqm=boundary?polygonAreaSqm(boundary):Number($("landArea").value)*SQM_PER_UNIT[$("landUnit").value];
-    const payload={farmer_id:$("landFarmer").value,name:$("landName").value.trim(),area:Number($("landArea").value),unit:$("landUnit").value,crop:$("landCrop").value.trim(),boundary,area_sqm:areaSqm||null};
+    const selectedCrops=[...document.querySelectorAll('input[name="landCropOption"]:checked')].map(box=>box.value);
+    if(!selectedCrops.length){toast("Select at least one crop grown on this land.");return;}
+    const payload={farmer_id:$("landFarmer").value,name:$("landName").value.trim(),area:Number($("landArea").value),unit:$("landUnit").value,crop:selectedCrops.join(", "),boundary,area_sqm:areaSqm||null};
     try{if(id)await request(db.from("land_parcels").update(payload).eq("id",id));else await request(db.from("land_parcels").insert(payload));closeDialog("landDialog");toast(id?"Land updated.":"Land saved.");await refreshAll();}
     catch(err){toast(err.message);}
   });
