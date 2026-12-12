@@ -148,7 +148,9 @@
     if(!fieldMap){
       fieldMap=L.map("fieldMap").setView([16.5,80.6],13);
       const streetLayer=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>'});
-      const satelliteLayer=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Tiles &copy; Esri'});
+      const satelliteLayer=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Imagery &copy; Esri'});
+      // Esri's transparent reference overlay adds village, town, city and road labels over satellite imagery.
+      const satelliteLabels=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,pane:'overlayPane',opacity:1,attribution:'Labels &copy; Esri'});
       const terrainLayer=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap'});
       const baseLayers={street:streetLayer,satellite:satelliteLayer,terrain:terrainLayer};
       let activeBaseLayer=streetLayer;
@@ -158,9 +160,12 @@
           const nextLayer=baseLayers[button.dataset.mapLayer];
           if(!nextLayer)return;
           if(activeBaseLayer)fieldMap.removeLayer(activeBaseLayer);
+          if(fieldMap.hasLayer(satelliteLabels))fieldMap.removeLayer(satelliteLabels);
           nextLayer.addTo(fieldMap);
+          if(button.dataset.mapLayer==='satellite')satelliteLabels.addTo(fieldMap);
           activeBaseLayer=nextLayer;
           document.querySelectorAll("[data-map-layer]").forEach(b=>b.classList.toggle("active",b===button));
+          setTimeout(()=>fieldMap.invalidateSize(true),120);
         });
       });
       drawnItems=new L.FeatureGroup();fieldMap.addLayer(drawnItems);
@@ -171,7 +176,7 @@
     }
     drawnItems.clearLayers();
     if(currentBoundary.length>=3){const layer=L.polygon(currentBoundary);drawnItems.addLayer(layer);fieldMap.fitBounds(layer.getBounds(),{padding:[20,20]});}
-    setTimeout(()=>fieldMap.invalidateSize(),180);
+    setTimeout(()=>fieldMap.invalidateSize(true),250);
   }
   const mapBox=document.querySelector(".map-instructions");
   $("mapFullscreenBtn").addEventListener("click",async()=>{
@@ -179,9 +184,10 @@
       if(!document.fullscreenElement){await mapBox.requestFullscreen();$("mapFullscreenBtn").textContent="✕ Exit full screen";}
       else{await document.exitFullscreen();$("mapFullscreenBtn").textContent="⛶ Full screen map";}
     }catch(_){mapBox.classList.toggle("map-expanded");}
-    setTimeout(()=>fieldMap?.invalidateSize(),250);
+    setTimeout(()=>fieldMap?.invalidateSize(true),350);
   });
-  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){$("mapFullscreenBtn").textContent="⛶ Full screen map";}setTimeout(()=>fieldMap?.invalidateSize(),250);});
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){$("mapFullscreenBtn").textContent="⛶ Full screen map";}setTimeout(()=>fieldMap?.invalidateSize(true),400);});
+  window.addEventListener("resize",()=>setTimeout(()=>fieldMap?.invalidateSize(true),200));
   $("clearBoundaryBtn").addEventListener("click",()=>{if(drawnItems)drawnItems.clearLayers();updateBoundary([]);toast(tr("Boundary cleared"));});
   $("landUnit").addEventListener("change",()=>{if(currentBoundary.length>=3)updateBoundary(currentBoundary);});
   function openLand(l=null){

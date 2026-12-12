@@ -24,16 +24,16 @@
 .map-toolbar .muted{font-size:11px}
 #fieldMap{height:420px;min-height:300px}
 #fieldMap .leaflet-control-layers{font-size:12px;max-width:175px}
-.map-instructions:fullscreen{background:#f6faf6;padding:18px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px;overflow:auto}
-.map-instructions:fullscreen #fieldMap{height:100%;min-height:0}
-.map-instructions.map-expanded{position:fixed;inset:0;z-index:99999;border-radius:0;background:#f6faf6;padding:16px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;}
-.map-instructions.map-expanded #fieldMap{height:100%;min-height:0}
+.map-instructions:fullscreen{background:#f6faf6;padding:18px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:12px;overflow:hidden;width:100vw;height:100vh;min-height:0;border:0;border-radius:0}
+.map-instructions:fullscreen #fieldMap{height:100%;min-height:0;width:100%;}
+.map-instructions.map-expanded{position:fixed;inset:0;z-index:99999;border-radius:0;background:#f6faf6;padding:16px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;height:100dvh;overflow:hidden}
+.map-instructions.map-expanded #fieldMap{height:100%;min-height:0;width:100%}
 .crop-picker{border:1px solid #dfe8df;border-radius:10px;padding:12px;margin:0;min-width:0}
 .crop-picker legend{font-size:11px;font-weight:700;padding:0 5px}
 .crop-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
 .crop-options label{display:flex;align-items:center;gap:7px;font-size:12px;cursor:pointer}
 .crop-options input{width:16px;height:16px;accent-color:#236844}
-@media(max-width:760px){#fieldMap{height:330px;min-height:280px}.map-toolbar{align-items:stretch}.map-toolbar .btn{width:100%}.crop-options{grid-template-columns:repeat(2,minmax(0,1fr))}.map-instructions:fullscreen,.map-instructions.map-expanded{padding:9px}}
+@media(max-width:760px){#fieldMap{height:330px;min-height:280px}.map-toolbar{align-items:stretch}.map-toolbar .btn{width:100%}.crop-options{grid-template-columns:repeat(2,minmax(0,1fr))}.map-instructions:fullscreen,.map-instructions.map-expanded{padding:9px}.map-instructions:fullscreen #fieldMap,.map-instructions.map-expanded #fieldMap{min-height:0;height:100%}}
 
 /* Always-visible map layer buttons (independent of Leaflet's collapsed control) */
 .map-toolbar{justify-content:flex-start}
