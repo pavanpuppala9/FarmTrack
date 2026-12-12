@@ -116,11 +116,11 @@
       <div class="modal-heading"><div><p class="eyebrow" data-i18n="FINANCIAL ENTRY">FINANCIAL ENTRY</p><h2 id="recordModalTitle">Add transaction</h2></div><button type="button" class="close-btn" data-close="recordDialog">×</button></div>
       <input type="hidden" id="recordId">
       <label><span data-i18n="Farmer">Farmer</span><select id="recordFarmer" required></select></label>
-      <div class="form-row"><label><span data-i18n="Transaction type">Transaction type</span><select id="recordType" required><option value="income" data-i18n="Income">Income</option><option value="expense" data-i18n="Expense">Expense</option><option value="investment" data-i18n="Investment">Investment</option></select></label><label><span data-i18n="Date">Date</span><input id="recordDate" type="date" required></label></div>
-      <div class="form-row"><label><span data-i18n="Crop">Crop</span><input id="recordCrop" list="cropOptions" placeholder="e.g. Paddy" required></label><label><span data-i18n="Category">Category</span><select id="recordCategory"><option data-i18n="Crop sales">Crop sales</option><option data-i18n="Seeds">Seeds</option><option data-i18n="Fertilizers">Fertilizers</option><option data-i18n="Pesticides">Pesticides</option><option data-i18n="Labour">Labour</option><option data-i18n="Machinery">Machinery</option><option data-i18n="Irrigation">Irrigation</option><option data-i18n="Transport">Transport</option><option data-i18n="Land preparation">Land preparation</option><option data-i18n="Other">Other</option></select></label></div>
+      <div class="form-row"><label><span data-i18n="Transaction type">Transaction type</span><select id="recordType" required><option value="income">Income</option><option value="expense">Expense</option><option value="investment">Investment</option></select></label><label><span data-i18n="Date">Date</span><input id="recordDate" type="date" required></label></div>
+      <div class="form-row"><label><span data-i18n="Crop">Crop</span><input id="recordCrop" list="cropOptions" placeholder="e.g. Paddy" required></label><label><span data-i18n="Category">Category</span><select id="recordCategory"><option>Crop sales</option><option>Seeds</option><option>Fertilizers</option><option>Pesticides</option><option>Labour</option><option>Machinery</option><option>Irrigation</option><option>Transport</option><option>Land preparation</option><option>Other</option></select></label></div>
       <label><span data-i18n="Amount (₹)">Amount (₹)</span><input id="recordAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
       <label><span data-i18n="Notes">Notes</span><textarea id="recordNotes" rows="3" placeholder="Optional details"></textarea></label>
-      <div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="recordDialog">Cancel</button><button class="btn btn-primary" type="submit" data-i18n="Save transaction">Save transaction</button></div>
+      <div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="recordDialog">Cancel</button><button class="btn btn-primary" type="submit">Save transaction</button></div>
     </form>
   </dialog>
 
@@ -128,10 +128,10 @@
     <form id="farmerForm" class="modal-form">
       <div class="modal-heading"><div><p class="eyebrow" data-i18n="FARMER PROFILE">FARMER PROFILE</p><h2 id="farmerModalTitle">Add farmer</h2></div><button type="button" class="close-btn" data-close="farmerDialog">×</button></div>
       <input type="hidden" id="farmerId">
-      <label><span data-i18n="Farmer name">Farmer name</span><input id="farmerName" required maxlength="100" placeholder="Full name"></label>
-      <label><span data-i18n="Phone number">Phone number</span><input id="farmerPhone" type="tel" maxlength="20" placeholder="Optional"></label>
-      <label><span data-i18n="Village / location">Village / location</span><input id="farmerVillage" maxlength="120" placeholder="Optional"></label>
-      <div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="farmerDialog">Cancel</button><button class="btn btn-primary" type="submit" data-i18n="Save farmer">Save farmer</button></div>
+      <label>Farmer name<input id="farmerName" required maxlength="100" placeholder="Full name"></label>
+      <label>Phone number<input id="farmerPhone" type="tel" maxlength="20" placeholder="Optional"></label>
+      <label>Village / location<input id="farmerVillage" maxlength="120" placeholder="Optional"></label>
+      <div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="farmerDialog">Cancel</button><button class="btn btn-primary" type="submit">Save farmer</button></div>
     </form>
   </dialog>
 
@@ -144,12 +144,34 @@
       <div class="map-instructions">
         <strong data-i18n="Mark the field boundary">Mark the field boundary</strong>
         <p data-i18n="Zoom and move the map, then choose the polygon tool and click each corner of the field.">Zoom and move the map, then choose the polygon tool and click each corner of the field.</p>
+        <div class="map-toolbar">
+          <div class="map-layer-buttons" role="group" aria-label="Map layers">
+            <button type="button" class="map-layer-btn active" data-map-layer="street">Street</button>
+            <button type="button" class="map-layer-btn" data-map-layer="satellite">Satellite</button>
+            <button type="button" class="map-layer-btn" data-map-layer="terrain">Terrain</button>
+          </div>
+          <button type="button" class="btn btn-secondary" id="mapFullscreenBtn" aria-label="Open map full screen">⛶ Full screen map</button>
+        </div>
         <div id="fieldMap" aria-label="Map for drawing field boundary"></div>
         <div class="map-actions"><button type="button" class="btn btn-secondary" id="clearBoundaryBtn" data-i18n="Clear boundary">Clear boundary</button><span id="boundaryStatus" class="muted" data-i18n="No boundary drawn yet">No boundary drawn yet</span></div>
         <input type="hidden" id="landBoundary">
       </div>
       <div class="form-row"><label><span data-i18n="Area">Area</span><input id="landArea" type="number" min="0.01" step="any" required></label><label><span data-i18n="Unit">Unit</span><select id="landUnit"><option value="acres">Acres</option><option value="cents">Cents</option><option value="hectares">Hectares</option></select></label></div>
-      <label><span data-i18n="Crop grown">Crop grown</span><input id="landCrop" required maxlength="100" placeholder="e.g. Paddy"></label>
+      <fieldset class="crop-picker">
+        <legend><span data-i18n="Crop grown">Crops grown (select all that apply)</span></legend>
+        <div class="crop-options">
+          <label><input type="checkbox" name="landCropOption" value="Paddy"> Paddy</label>
+          <label><input type="checkbox" name="landCropOption" value="Chilli"> Chilli</label>
+          <label><input type="checkbox" name="landCropOption" value="Cotton"> Cotton</label>
+          <label><input type="checkbox" name="landCropOption" value="Maize"> Maize</label>
+          <label><input type="checkbox" name="landCropOption" value="Groundnut"> Groundnut</label>
+          <label><input type="checkbox" name="landCropOption" value="Turmeric"> Turmeric</label>
+          <label><input type="checkbox" name="landCropOption" value="Banana"> Banana</label>
+          <label><input type="checkbox" name="landCropOption" value="Sugarcane"> Sugarcane</label>
+          <label><input type="checkbox" name="landCropOption" value="Other"> Other</label>
+        </div>
+        <small class="muted">You can select more than one crop.</small>
+      </fieldset>
       <div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="landDialog">Cancel</button><button class="btn btn-primary" type="submit" data-i18n="Save land">Save land</button></div>
     </form>
   </dialog>
