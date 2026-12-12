@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d2b">
+  <title>FarmTrack | Farmer Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-brand">
+      <div class="brand-mark">🌾</div>
+      <div><div class="brand-name">FarmTrack</div><div class="brand-caption">Know your farm. Grow your future.</div></div>
+    </div>
+    <div class="auth-card">
+      <p class="eyebrow">FARM FINANCE, MADE SIMPLE</p>
+      <h1 id="authTitle">Welcome back</h1>
+      <p class="muted" id="authDescription">Sign in to manage your farm finances.</p>
+      <form id="authForm">
+        <label for="authEmail">Email address</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters" required>
+        <button class="btn btn-primary btn-full" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch"><span id="authSwitchText">New to FarmTrack?</span> <button id="authSwitch" class="text-button" type="button">Create an account</button></p>
+      <p class="tiny muted">Your data is private to your account and stored in your Supabase cloud database.</p>
+    </div>
+  </section>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="FarmTrack home"><span class="brand-mark">🌾</span><span><b>FarmTrack</b><small>FARM MANAGEMENT</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-page="transactions"><span>↕</span> Transactions</button>
+        <button class="nav-item" data-page="farmers"><span>♧</span> Farmers</button>
+        <button class="nav-item" data-page="land"><span>▤</span> Land & crops</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="cloud-status"><span class="status-dot"></span><span>Cloud connected</span></div>
+        <div class="account-mini"><div class="avatar">FT</div><div class="account-text"><b id="userEmail">Account</b><small>FarmTrack account</small></div></div>
+        <button id="signOutBtn" class="nav-item signout"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuBtn" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+          <div><p class="eyebrow" id="todayLabel">FARM OVERVIEW</p><h1 id="pageTitle">Dashboard</h1></div>
+        </div>
+        <div class="topbar-actions">
+          <select id="farmerFilter" class="filter-select" aria-label="Filter by farmer"><option value="all">All farmers</option></select>
+          <button class="btn btn-primary" id="quickAddBtn">＋ Add transaction</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-strip">
+          <div><p class="eyebrow light">YOUR FARM AT A GLANCE</p><h2>Make every season count.</h2><p>Track investments, monitor crop sales and understand your returns.</p></div>
+          <div class="welcome-icon">🌱</div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total income</span><span class="stat-icon income-icon">↗</span></div><strong id="totalIncome">₹0</strong><small>Crop sales and other income</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Operating expenses</span><span class="stat-icon expense-icon">↘</span></div><strong id="totalExpense">₹0</strong><small>Day-to-day farming costs</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Capital investment</span><span class="stat-icon invest-icon">◇</span></div><strong id="totalInvestment">₹0</strong><small>Initial and long-term investment</small></article>
+          <article class="stat-card highlight-card"><div class="stat-top"><span>Net cash result</span><span class="stat-icon result-icon">⌁</span></div><strong id="netProfit">₹0</strong><small>Income − expenses − investment</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">FINANCIAL SUMMARY</p><h3>Income & outflow</h3></div><span class="period-tag">All recorded dates</span></div><div class="chart-wrap"><canvas id="financeChart"></canvas></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">CROP BREAKDOWN</p><h3>Crop performance</h3></div></div><div id="cropSummary" class="crop-summary empty-state">Add transactions to see crop performance.</div></article>
+        </div>
+        <article class="panel table-panel"><div class="panel-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h3>Recent transactions</h3></div><button class="text-button" data-goto="transactions">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Farmer</th><th>Crop</th><th>Category</th><th>Type</th><th class="align-right">Amount</th></tr></thead><tbody id="recentRows"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-transactions">
+        <div class="section-toolbar"><div><h2>Transactions</h2><p class="muted">Record and update every rupee flowing into or out of your farm.</p></div><button class="btn btn-primary" id="addTransactionBtn">＋ Add transaction</button></div>
+        <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Farmer</th><th>Crop</th><th>Category</th><th>Type</th><th class="align-right">Amount</th><th>Actions</th></tr></thead><tbody id="transactionRows"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="page-farmers">
+        <div class="section-toolbar"><div><h2>Farmers</h2><p class="muted">Manage the farmers whose records you maintain.</p></div><button class="btn btn-primary" id="addFarmerBtn">＋ Add farmer</button></div>
+        <div id="farmerCards" class="entity-grid"></div>
+      </section>
+
+      <section class="page" id="page-land">
+        <div class="section-toolbar"><div><h2>Land & crops</h2><p class="muted">Keep track of land parcels, area measurements and crops.</p></div><button class="btn btn-primary" id="addLandBtn">＋ Add land</button></div>
+        <div id="landCards" class="entity-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="recordDialog" class="modal">
+    <form id="recordForm" class="modal-form">
+      <div class="modal-heading"><div><p class="eyebrow">FINANCIAL ENTRY</p><h2 id="recordModalTitle">Add transaction</h2></div><button type="button" class="close-btn" data-close="recordDialog">×</button></div>
+      <input type="hidden" id="recordId">
+      <label>Farmer<select id="recordFarmer" required></select></label>
+      <div class="form-row"><label>Transaction type<select id="recordType" required><option value="income">Income</option><option value="expense">Expense</option><option value="investment">Investment</option></select></label><label>Date<input id="recordDate" type="date" required></label></div>
+      <div class="form-row"><label>Crop<input id="recordCrop" list="cropOptions" placeholder="e.g. Paddy" required></label><label>Category<select id="recordCategory"><option>Crop sales</option><option>Seeds</option><option>Fertilizers</option><option>Pesticides</option><option>Labour</option><option>Machinery</option><option>Irrigation</option><option>Transport</option><option>Land preparation</option><option>Other</option></select></label></div>
+      <label>Amount (₹)<input id="recordAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+      <label>Notes<textarea id="recordNotes" rows="3" placeholder="Optional details"></textarea></label>
+      <div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="recordDialog">Cancel</button><button class="btn btn-primary" type="submit">Save transaction</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="farmerDialog" class="modal">
+    <form id="farmerForm" class="modal-form">
+      <div class="modal-heading"><div><p class="eyebrow">FARMER PROFILE</p><h2 id="farmerModalTitle">Add farmer</h2></div><button type="button" class="close-btn" data-close="farmerDialog">×</button></div>
+      <input type="hidden" id="farmerId">
+      <label>Farmer name<input id="farmerName" required maxlength="100" placeholder="Full name"></label>
+      <label>Phone number<input id="farmerPhone" type="tel" maxlength="20" placeholder="Optional"></label>
+      <label>Village / location<input id="farmerVillage" maxlength="120" placeholder="Optional"></label>
+      <div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="farmerDialog">Cancel</button><button class="btn btn-primary" type="submit">Save farmer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="landDialog" class="modal">
+    <form id="landForm" class="modal-form">
+      <div class="modal-heading"><div><p class="eyebrow">LAND REGISTER</p><h2 id="landModalTitle">Add land</h2></div><button type="button" class="close-btn" data-close="landDialog">×</button></div>
+      <input type="hidden" id="landId">
+      <label>Farmer<select id="landFarmer" required></select></label>
+      <label>Land name / location<input id="landName" required maxlength="120" placeholder="e.g. East field"></label>
+      <div class="form-row"><label>Area<input id="landArea" type="number" min="0.01" step="any" required></label><label>Unit<select id="landUnit"><option value="acres">Acres</option><option value="cents">Cents</option><option value="hectares">Hectares</option></select></label></div>
+      <label>Crop grown<input id="landCrop" required maxlength="100" placeholder="e.g. Paddy"></label>
+      <div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="landDialog">Cancel</button><button class="btn btn-primary" type="submit">Save land</button></div>
+    </form>
+  </dialog>
+
+  <datalist id="cropOptions"><option value="Paddy"><option value="Chilli"><option value="Cotton"><option value="Maize"><option value="Groundnut"><option value="Other"></datalist>
+</body>
+</html>
