@@ -59,3 +59,32 @@ The anon/publishable key is designed for browser use when Row Level Security is 
 - If data loading fails, confirm that `supabase-setup.sql` ran successfully and that all three tables exist in Supabase Table Editor.
 - If the browser shows an RLS error, re-run the SQL setup script and check that you are signed in.
 - If CSS is missing, ensure `index.html` and `style.css` are in the same folder and that the link is `<link rel="stylesheet" href="./style.css">`.
+
+
+## Map and Telugu language upgrade
+
+After replacing the website files with this updated version:
+
+1. Open your Supabase project.
+2. Go to **SQL Editor → New query**.
+3. Open `map-upgrade.sql` from this ZIP, copy all its SQL, paste it into the SQL Editor and click **Run**.
+4. Upload/commit the updated website files to the root of your GitHub `main` branch. Keep the existing `config.js` values for your Supabase project.
+5. Wait for GitHub Pages to redeploy, then refresh your website.
+
+### Drawing field boundaries
+
+1. Sign in and open **Land & crops → Add land**.
+2. Choose the farmer and enter the field name.
+3. Zoom and pan the OpenStreetMap map to the farm.
+4. Select the polygon drawing tool in the map toolbar and click each field corner. Finish by clicking the first point / double-clicking the final point.
+5. Use the edit tool to adjust corners, or the delete tool / **Clear boundary** to remove the outline.
+6. The area is calculated automatically. Select acres, cents or hectares to display the converted area, then save.
+
+If you do not draw a boundary, you can still enter the area manually as before.
+
+### Map data and privacy
+
+- The map uses Leaflet and OpenStreetMap tiles. It does not require a Google Maps API key.
+- OpenStreetMap map tiles require internet access and attribution. The public tile service is subject to its usage policy; do not bulk-download tiles or use it for heavy commercial traffic.
+- Field boundary coordinates are stored in the existing `land_parcels` row in Supabase. Existing row-level security policies continue to protect the rows by account.
+- The language selector currently provides English and Telugu interface translations. Some user-entered values (farmer names, village names, crop names and notes) remain exactly as entered.
